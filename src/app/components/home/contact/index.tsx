@@ -2,6 +2,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { supabase } from "@/lib/supabase";
 
 const Contact = () => {
     const [contactData, setContactData] = useState<any>(null);
@@ -38,24 +39,31 @@ const Contact = () => {
     const handleSubmit = async (e: any) => {
         e.preventDefault();
 
-        fetch("https://formsubmit.co/ajax/bhainirav772@gmail.com", {
-            method: "POST",
-            headers: { "Content-type": "application/json" },
-            body: JSON.stringify({
-                name: formData.name,
-                number: formData.number,
-                email: formData.email,
-                message: formData.message,
-            }),
-        })
-            .then((response) => response.json())
-            .then((data) => {
-                setSubmitted(data.success);
-                reset();
-            })
-            .catch((error) => {
-                console.log(error.message);
-            });
+        try {
+            const { data, error } = await supabase
+                .from('contact_messages')
+                .insert([
+                    {
+                        name: formData.name,
+                        phone: formData.number,
+                        email: formData.email,
+                        message: formData.message,
+                        created_at: new Date().toISOString()
+                    }
+                ]);
+
+            if (error) {
+                console.error('Erro ao salvar mensagem:', error);
+                alert('Erro ao enviar mensagem. Tente novamente.');
+                return;
+            }
+
+            setSubmitted(true);
+            reset();
+        } catch (error) {
+            console.error('Erro inesperado:', error);
+            alert('Erro ao enviar mensagem. Tente novamente.');
+        }
     };
     const handleChange = (e: any) => {
         const { name, value } = e.target;

@@ -6,7 +6,7 @@ const contactBar = {
   socialItems: [
     {
       platform: "instagram",
-      icon: "/images/icon/linkedin-icon.svg",
+      icon: "/images/icon/instagram-icon.svg",
       link: "https://instagram.com/acompanhando_aapsi"
     },
     {

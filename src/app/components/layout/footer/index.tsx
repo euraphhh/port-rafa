@@ -8,9 +8,8 @@ const Footer = () => {
                 <div className="flex flex-col gap-1.5 items-center sm:items-start">
                     <div className="relative flex items-center w-full">
                         <div className="flex-grow h-px bg-black" />
-                        <div className="mx-4">
-                            <Logo />
-                        </div>
+                        <p className="px-4 text-center text-black whitespace-nowrap">© 2026 Rafaela Santana.</p>
+                        <p className="px-4 text-center text-black whitespace-nowrap">Desenvolvido por <a href="https://github.com/euraphhh">Raphael Xavier</a></p>
                     </div>
                 </div>
             </div>
