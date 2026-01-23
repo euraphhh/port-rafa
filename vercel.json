@@ -3,10 +3,15 @@
   "outputDirectory": ".next",
   "framework": "nextjs",
   "regions": ["gru1"],
-  "rootDirectory": "src",
   "functions": {
     "app/api/**/*.ts": {
       "runtime": "@vercel/node"
     }
-  }
+  },
+  "rewrites": [
+    {
+      "source": "/(.*)",
+      "destination": "/$1"
+    }
+  ]
 }
