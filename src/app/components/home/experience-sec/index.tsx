@@ -42,9 +42,7 @@ const ExperienceSec = () => {
 
     return (
         <motion.section
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, amount: 0.3 }}
+            initial="visible"
             variants={containerVariants}
         >
             <div className="py-16 md:py-32">
@@ -61,12 +59,16 @@ const ExperienceSec = () => {
                         className="space-y-7 md:space-y-12"
                         variants={containerVariants}
                     >
+                        {/* DEBUG: show experiences data to confirm both entries are present */}
+                        <pre className="text-sm text-gray-500 mb-4 whitespace-pre-wrap">{JSON.stringify(experiences, null, 2)}</pre>
                         {experiences.map((exp, index) => (
                             <motion.div
                                 key={index}
-                                className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 md:gap-4 xl:gap-8 items-start relative"
+                                className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 md:gap-4 xl:gap-8 items-start relative border border-red-200 p-3"
                                 variants={itemVariants}
                             >
+                                {/* DEBUG: visible index label */}
+                                <div className="absolute left-2 top-2 text-xs text-red-600">item #{index}</div>
                                 <div className="">
                                     <h3 className="font-bold mb-2 text-black">{exp.year}</h3>
                                     <h4 className="text-lg font-normal">{exp.title}</h4>
