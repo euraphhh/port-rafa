@@ -2,6 +2,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { motion } from "framer-motion";
 
 const LatestWork = () => {
     const [workData, setWorkData] = useState<any>(null);
@@ -21,21 +22,81 @@ const LatestWork = () => {
         fetchData();
     }, []);
 
+const LatestWork = () => {
+    const [workData, setWorkData] = useState<any>(null);
+
+    useEffect(() => {
+        const fetchData = async () => {
+            try {
+                const res = await fetch('/api/work-data');
+                if (!res.ok) throw new Error('Failed to fetch');
+                const data = await res.json();
+                setWorkData(data?.workData);
+            } catch (error) {
+                console.error('Error fetching services:', error);
+            }
+        };
+
+        fetchData();
+    }, []);
+
+    const containerVariants = {
+        hidden: { opacity: 0 },
+        visible: {
+            opacity: 1,
+            transition: {
+                staggerChildren: 0.2,
+                delayChildren: 0.3
+            }
+        }
+    };
+
+    const itemVariants = {
+        hidden: { opacity: 0, y: 50 },
+        visible: {
+            opacity: 1,
+            y: 0,
+            transition: { duration: 0.6 }
+        }
+    };
+
     return (
-        <section>
+        <motion.section
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.3 }}
+            variants={containerVariants}
+        >
             <div className="bg-softGray">
                 <div className="container">
                     <div className="py-16 xl:py-32 ">
-                        <div className="flex items-center justify-between gap-2 border-b border-black pb-7 mb-9 md:mb-16">
+                        <motion.div
+                            className="flex items-center justify-between gap-2 border-b border-black pb-7 mb-9 md:mb-16"
+                            variants={itemVariants}
+                        >
                             <h2>Latest Works</h2>
                             <p className="text-xl text-orange-500">( 04 )</p>
-                        </div>
-                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-6 xl:gap-y-12">
+                        </motion.div>
+                        <motion.div
+                            className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-6 xl:gap-y-12"
+                            variants={containerVariants}
+                        >
                             {workData?.map((value: any, index: any) => {
                                 return (
-                                    <div key={index} className="group flex flex-col gap-3 xl:gap-6">
+                                    <motion.div
+                                        key={index}
+                                        className="group flex flex-col gap-3 xl:gap-6"
+                                        variants={itemVariants}
+                                        whileHover={{ y: -10 }}
+                                        transition={{ type: "spring", stiffness: 300 }}
+                                    >
                                         <div className="relative">
-                                            <Image src={value?.image} alt="image" width={570} height={414} className="rounded-lg w-full h-full object-cover" />
+                                            <motion.div
+                                                whileHover={{ scale: 1.02 }}
+                                                transition={{ duration: 0.3 }}
+                                            >
+                                                <Image src={value?.image} alt="image" width={570} height={414} className="rounded-lg w-full h-full object-cover" />
+                                            </motion.div>
                                             <Link
                                                 href={`${value.slug}`}
                                                 className="absolute top-0 left-0 backdrop-blur-xs bg-primary/15 w-full h-full hidden group-hover:flex rounded-lg"
@@ -54,7 +115,10 @@ const LatestWork = () => {
                                                 </span>
                                             </Link>
                                         </div>
-                                        <div className="flex flex-col gap-0 xl:gap-2">
+                                        <motion.div
+                                            className="flex flex-col gap-0 xl:gap-2"
+                                            variants={itemVariants}
+                                        >
                                             <div className="flex items-center justify-between">
                                                 <Link href={`${value.slug}`}>
                                                     <h5>{value?.title}</h5>
@@ -62,16 +126,16 @@ const LatestWork = () => {
                                                 <Image src={"/images/icon/right-arrow-icon.svg"} alt="right-arrow-icon" width={30} height={30} />
                                             </div>
                                             <p>Client: {value?.client}</p>
-                                        </div>
-                                    </div>
+                                        </motion.div>
+                                    </motion.div>
                                 )
                             })}
-                        </div>
+                        </motion.div>
                     </div>
                 </div>
             </div>
-        </section>
+        </motion.section>
     )
 }
-
+}
 export default LatestWork

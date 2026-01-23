@@ -1,4 +1,6 @@
+"use client";
 import React from 'react';
+import { motion } from 'framer-motion';
 
 const ExperienceSec = () => {
     const experiences = [
@@ -11,18 +13,53 @@ const ExperienceSec = () => {
         }
     ];
 
+    const containerVariants = {
+        hidden: { opacity: 0 },
+        visible: {
+            opacity: 1,
+            transition: {
+                staggerChildren: 0.3,
+                delayChildren: 0.2
+            }
+        }
+    };
+
+    const itemVariants = {
+        hidden: { opacity: 0, x: -50 },
+        visible: {
+            opacity: 1,
+            x: 0,
+            transition: { duration: 0.6 }
+        }
+    };
+
     return (
-        <section>
+        <motion.section
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.3 }}
+            variants={containerVariants}
+        >
             <div className="py-16 md:py-32">
                 <div className="container mx-auto px-4">
-                    <div className="flex items-center justify-between gap-2 border-b border-black pb-7 mb-9 md:mb-16">
+                    <motion.div
+                        className="flex items-center justify-between gap-2 border-b border-black pb-7 mb-9 md:mb-16"
+                        variants={itemVariants}
+                    >
                         <h2>Experiência</h2>
                         <p className="text-xl text-primary">( 02 )</p>
-                    </div>
+                    </motion.div>
 
-                    <div className="space-y-7 md:space-y-12">
+                    <motion.div
+                        className="space-y-7 md:space-y-12"
+                        variants={containerVariants}
+                    >
                         {experiences.map((exp, index) => (
-                            <div key={index} className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 md:gap-4 xl:gap-8 items-start relative">
+                            <motion.div
+                                key={index}
+                                className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 md:gap-4 xl:gap-8 items-start relative"
+                                variants={itemVariants}
+                            >
                                 <div className="">
                                     <h3 className="font-bold mb-2 text-black">{exp.year}</h3>
                                     <h4 className="text-lg font-normal">{exp.title}</h4>
@@ -53,12 +90,12 @@ const ExperienceSec = () => {
                                 <div className="pl-8 sm:pl-0">
                                     <p className="leading-relaxed text-base">{exp.description}</p>
                                 </div>
-                            </div>
+                            </motion.div>
                         ))}
-                    </div>
+                    </motion.div>
                 </div>
             </div>
-        </section>
+        </motion.section>
     );
 };
 

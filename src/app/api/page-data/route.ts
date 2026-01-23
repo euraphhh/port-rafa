@@ -38,32 +38,32 @@ const educationData = {
   skills: [
     {
       name: "Terapia ABA",
-      icon: "/images/home/education-skill/figma-icon.svg",
+      icon: "/images/home/education-skill/brain-icon.svg",
       rating: 5
     },
     {
       name: "Empatia",
-      icon: "/images/home/education-skill/figma-icon.svg",
+      icon: "/images/home/education-skill/heart-icon.svg",
       rating: 5
     },
     {
       name: "Análise Comportamental",
-      icon: "/images/home/education-skill/figma-icon.svg",
+      icon: "/images/home/education-skill/chart-icon.svg",
       rating: 4
     },
     {
       name: "Trabalho com Crianças",
-      icon: "/images/home/education-skill/figma-icon.svg",
+      icon: "/images/home/education-skill/child-icon.svg",
       rating: 5
     },
     {
       name: "Paciência",
-      icon: "/images/home/education-skill/figma-icon.svg",
+      icon: "/images/home/education-skill/clock-icon.svg",
       rating: 5
     },
     {
       name: "Desenvolvimento Social",
-      icon: "/images/home/education-skill/figma-icon.svg",
+      icon: "/images/home/education-skill/hands-icon.svg",
       rating: 4
     }
   ]
