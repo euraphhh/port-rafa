@@ -14,7 +14,12 @@ const EducationSkills = () => {
                 const data = await res.json();
                 setEductionData(data?.educationData);
             } catch (error) {
-                console.error('Error fetching services:', error);
+                console.error('Error fetching education data:', error);
+                setEductionData({
+                    education: [],
+                    courses: [],
+                    skills: []
+                });
             }
         };
 
@@ -50,6 +55,10 @@ const EducationSkills = () => {
         }
     };
 
+    if (!educationData) {
+        return null;
+    }
+
     return (
         <motion.section
             initial="hidden"
@@ -77,7 +86,7 @@ const EducationSkills = () => {
                                 className="w-full lg:max-w-md flex flex-col gap-0 xl:gap-8"
                                 variants={containerVariants}
                             >
-                                {educationData?.education?.map((value: any, index: any) => {
+                                {educationData.education && educationData.education.map((value: any, index: any) => {
                                     return (
                                         <motion.div
                                             key={index}
@@ -96,12 +105,13 @@ const EducationSkills = () => {
                                 })}
                                 
                                 {/* Divisória para cursos externos */}
+                                {educationData.courses && educationData.courses.length > 0 && (
                                 <motion.div
                                     className="border-t border-softGray pt-8 mt-8"
                                     variants={itemVariants}
                                 >
                                     <h4 className="text-lg font-semibold mb-6 text-black">Cursos Externos</h4>
-                                    {educationData?.courses?.map((value: any, index: any) => {
+                                    {educationData.courses.map((value: any, index: any) => {
                                         return (
                                             <motion.div
                                                 key={index}
@@ -119,12 +129,13 @@ const EducationSkills = () => {
                                         )
                                     })}
                                 </motion.div>
+                                )}
                             </motion.div>
                             <motion.div
                                 className="grid grid-cols-2 xs:grid-cols-3 gap-5 xl:gap-7 w-full"
                                 variants={containerVariants}
                             >
-                                {educationData?.skills?.map((value: any, index: any) => {
+                                {educationData.skills && educationData.skills.map((value: any, index: any) => {
                                     return (
                                         <motion.div
                                             key={index}

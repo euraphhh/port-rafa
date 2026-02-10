@@ -56,12 +56,12 @@ const index = () => {
                 </div>
             </div>
             <motion.div
-                className="absolute right-0 top-0 hidden h-auto w-1/2 lg:block 2xl:h-171.5 2xl:w-187.5"
+                className="absolute right-0 top-0 hidden h-auto w-1/2 lg:block 2xl:h-171.5 2xl:w-187.5 -z-10"
                 initial={{ opacity: 0, scale: 0.8 }}
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ duration: 1, delay: 0.6 }}
             >
-                <Image src={"/images/home/banner/banner-img.jpg"} alt="banner-img" width={500} height={475} className=" absolute right-0 top-0 z-1" />
+                <Image src={"/images/home/banner/banner-img.jpg"} alt="banner-img" width={500} height={475} className="absolute right-0 top-0 -z-10" />
             </motion.div>
         </motion.section>
     )

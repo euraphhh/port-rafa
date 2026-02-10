@@ -42,7 +42,8 @@ const ExperienceSec = () => {
 
     return (
         <motion.section
-            initial="visible"
+            initial="hidden"
+            animate="visible"
             variants={containerVariants}
         >
             <div className="py-16 md:py-32">
@@ -59,29 +60,24 @@ const ExperienceSec = () => {
                         className="space-y-7 md:space-y-12"
                         variants={containerVariants}
                     >
-                        {/* DEBUG: show experiences data to confirm both entries are present */}
-                        <pre className="text-sm text-gray-500 mb-4 whitespace-pre-wrap">{JSON.stringify(experiences, null, 2)}</pre>
                         {experiences.map((exp, index) => (
                             <motion.div
                                 key={index}
-                                className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 md:gap-4 xl:gap-8 items-start relative border border-red-200 p-3"
+                                className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 md:gap-4 xl:gap-8 items-start relative"
                                 variants={itemVariants}
                             >
-                                {/* DEBUG: visible index label */}
-                                <div className="absolute left-2 top-2 text-xs text-red-600">item #{index}</div>
                                 <div className="">
                                     <h3 className="font-bold mb-2 text-black">{exp.year}</h3>
                                     <h4 className="text-lg font-normal">{exp.title}</h4>
                                 </div>
 
-                                <div className=" relative">
+                                <div className="relative">
                                     {index < experiences.length && (
                                         <div className={`absolute left-0 top-3 w-px ${index < experiences.length - 1 ? 'h-40' : 'h-30'} bg-softGray`}></div>
                                     )}
 
                                     <div className="no-print absolute left-0 top-0 transform -translate-x-1/2">
-                                        <div className={`no-print w-3.5 h-3.5 rounded-full border-1 bg-white flex items-center justify-center ${index === 0 ? 'border-primary' : 'border-black'
-                                            }`}>
+                                        <div className={`no-print w-3.5 h-3.5 rounded-full border-1 bg-white flex items-center justify-center ${index === 0 ? 'border-primary' : 'border-black'}`}>
                                             {index === 1 && (
                                                 <div className="w-1.5 h-1.5 rounded-full bg-primary"></div>
                                             )}

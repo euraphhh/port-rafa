@@ -5,6 +5,13 @@ import { motion } from 'framer-motion';
 const ExperienceSec = () => {
     const experiences = [
         {
+            year: "2024 - 2025",
+            title: "Auxiliar do Desenvolvimento Infantil",
+            company: "Núcleo Educacional Mariana Ribeiro - Jacareí",
+            type: "Auxiliar",
+            description: "Auxiliando no desenvolvimento infantil, trabalhando com crianças em atividades educacionais e de apoio ao aprendizado."
+        },
+        {
             year: "2025",
             title: "Estagiária/Aplicadora Terapêutica",
             company: "São Francisco Vida - São José dos Campos",
