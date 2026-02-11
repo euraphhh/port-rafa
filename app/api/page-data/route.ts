@@ -13,6 +13,7 @@ const contactBar = {
       icon: "/images/icon/linkedin-icon.svg",
       link: "https://www.linkedin.com/in/rafaela-santana-551888394/"
     }
+    
   ]
 };
 
@@ -78,6 +79,10 @@ const contactLinks = {
       title: "LinkedIn",
       href: "https://www.linkedin.com/in/rafaela-santana-551888394/"
     },
+    {
+      title: "Me envie um email!",
+      href: "mailto:rafa200605@yahoo.com"
+    }
   ],
   contactInfo: []
 }

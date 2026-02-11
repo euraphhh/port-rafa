@@ -5,7 +5,7 @@ import Logo from "../logo";
 
 const Header = () => {
     const handleDownloadPDF = () => {
-        window.print();
+        window.open('/curriculo.pdf', '_blank');
     };
     return (
         <header className="navbar top-0 left-0 z-999 w-full absolute">
