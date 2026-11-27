@@ -3,7 +3,7 @@
 export const perfil = {
   nome: "Rafaela Santana",
   frase: "Antes de qualquer técnica, existe uma pessoa. É com ela que eu quero estar.",
-  papel: "Estudante de Psicologia · Aplicadora Terapêutica",
+  papel: "Estudante de Psicologia",
   local: "São José dos Campos, SP",
   instagram: { handle: "@rafasantana.psicostudent", url: "https://instagram.com/rafasantana.psicostudent" },
   linkedin: "https://www.linkedin.com/in/rafaela-santana-551888394/",
@@ -14,7 +14,7 @@ export const perfil = {
 export const sobre = {
   destaque: "Comecei acompanhando o desenvolvimento de crianças. Foi ali que entendi que o que mais transforma um atendimento é a qualidade do encontro.",
   paragrafos: [
-    "Sou a Rafa, estudante de Psicologia na Anhanguera e aplicadora terapêutica na São Francisco Vida, em São José dos Campos.",
+    "Sou a Rafa, estudante de Psicologia na Anhanguera. Atualmente atuo como aplicadora terapêutica na São Francisco Vida, em São José dos Campos.",
     "Hoje caminho em direção à abordagem humanista-existencial: uma psicologia que olha para a pessoa inteira, para a história dela e para o sentido que ela dá à própria vida.",
     "Acredito numa relação calorosa e verdadeira, sem distância entre quem cuida e quem é cuidado.",
   ],
@@ -56,6 +56,7 @@ export const formacao = {
     nota: "Formatura prevista para dezembro de 2027",
   },
   cursos: [
+    { titulo: "Gestão Segura de Crises Comportamentais Agressivas", instituicao: "NCEI · 2026", horas: 40 },
     { titulo: "Contenção física no autismo", instituicao: "Adequa Cursos", horas: 120 },
     { titulo: "Formação de Aplicador Terapêutico ABA", instituicao: "Formação Aplicador Terapêutico ABA", horas: 40 },
     { titulo: "Introdução à Análise do Comportamento Aplicada", instituicao: "JM Psicoterapias", horas: 4 },

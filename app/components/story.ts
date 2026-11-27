@@ -22,7 +22,7 @@ export function buildStory(gsap: typeof gsapType, ScrollTrigger: typeof ST, Spli
       // 1. Chegada: a foto se abre de baixo para cima, o ramo se desenha, o nome sobe.
       const intro = gsap.timeline({ defaults: { ease: "power3.out" } });
       intro
-        .from("[data-hero-photo]", { clipPath: "inset(100% 0% 0% 0%)", duration: 1.4, ease: "expo.out" }, 0)
+        .fromTo("[data-hero-photo]", { clipPath: "inset(100% 0% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 1.4, ease: "expo.out", clearProps: "clipPath" }, 0)
         .from("[data-hero-photo] img", { scale: 1.25, duration: 1.8, ease: "expo.out" }, 0);
       const stem = q<SVGPathElement>("[data-stem]")[0];
       if (stem) {
@@ -46,8 +46,9 @@ export function buildStory(gsap: typeof gsapType, ScrollTrigger: typeof ST, Spli
 
       // Fotos: abrem com máscara ao entrar e têm um leve parallax enquanto rolam.
       q("[data-reveal-photo]").forEach((frame) => {
-        gsap.from(frame, {
-          clipPath: "inset(18% 12% 18% 12% round 2rem)",
+        gsap.fromTo(frame, { clipPath: "inset(18% 12% 18% 12%)" }, {
+          clipPath: "inset(0% 0% 0% 0%)",
+          clearProps: "clipPath",
           duration: 1.3,
           ease: "expo.out",
           scrollTrigger: { trigger: frame, start: "top 85%" },

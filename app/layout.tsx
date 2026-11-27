@@ -18,7 +18,7 @@ const figtree = Figtree({
 export const metadata: Metadata = {
   title: "Rafaela Santana | Psicologia humanista",
   description:
-    "Rafaela Santana, estudante de Psicologia e aplicadora terapêutica em São José dos Campos, com olhar humanista-existencial.",
+    "Rafaela Santana, estudante de Psicologia em São José dos Campos, com olhar humanista-existencial.",
   icons: { icon: "/favicon.svg" },
   openGraph: {
     title: "Rafaela Santana",
