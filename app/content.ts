@@ -28,13 +28,13 @@ export const valores = [
 
 export const trajetoria = [
   {
-    periodo: "2024 – 2025",
+    periodo: "Fev 2024 – Jan 2025",
     cargo: "Auxiliar do Desenvolvimento Infantil",
     lugar: "Núcleo Educacional Mariana Ribeiro · Jacareí",
     texto: "Acompanhei crianças em atividades educativas e de apoio ao aprendizado. Foi onde descobri o quanto gosto de estar perto das pessoas.",
   },
   {
-    periodo: "2025",
+    periodo: "Abr 2025",
     cargo: "Estagiária",
     lugar: "São Francisco Vida · São José dos Campos",
     texto: "Entrei como estagiária e aprendi na prática a intervenção comportamental, com supervisão e muita troca com a equipe.",
@@ -56,7 +56,11 @@ export const formacao = {
     nota: "Formatura prevista para dezembro de 2027",
   },
   cursos: [
-    { titulo: "TEA e Terapia ABA", texto: "Cursos complementares em Transtorno do Espectro Autista e Análise do Comportamento Aplicada." },
-    { titulo: "Capacitação profissional", texto: "Workshops e treinamentos em desenvolvimento humano, intervenção comportamental e técnicas terapêuticas." },
+    { titulo: "Contenção física no autismo", instituicao: "Adequa Cursos", horas: 120 },
+    { titulo: "Formação de Aplicador Terapêutico ABA", instituicao: "Formação Aplicador Terapêutico ABA", horas: 40 },
+    { titulo: "Introdução à Análise do Comportamento Aplicada", instituicao: "JM Psicoterapias", horas: 4 },
+    { titulo: "Modelo Denver de Intervenção Precoce", instituicao: "JM Psicoterapias", horas: 4 },
+    { titulo: "Introdução à Análise Funcional", instituicao: "JM Psicoterapias", horas: 4 },
+    { titulo: "Introdução ao Manejo de Comportamento Disruptivo", instituicao: "JM Psicoterapias", horas: 4 },
   ],
 };

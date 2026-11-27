@@ -116,14 +116,20 @@ export default function Page() {
                 <p className="mt-2 text-lg">{formacao.graduacao.instituicao}</p>
                 <p className="mt-8 text-sm opacity-75">{formacao.graduacao.nota}</p>
               </div>
-              <ul className="grid gap-5">
-                {formacao.cursos.map((c) => (
-                  <li key={c.titulo} className="rounded-[2rem] border border-line bg-surface p-7" data-reveal>
-                    <h3 className="display text-xl md:text-2xl">{c.titulo}</h3>
-                    <p className="mt-2 text-muted">{c.texto}</p>
-                  </li>
-                ))}
-              </ul>
+              <div className="rounded-[2rem] border border-line bg-surface p-7 md:p-9" data-reveal>
+                <h3 className="display text-xl md:text-2xl">Cursos complementares</h3>
+                <ul className="mt-5 divide-y divide-line">
+                  {formacao.cursos.map((c) => (
+                    <li key={c.titulo} className="flex items-baseline justify-between gap-4 py-3.5">
+                      <span className="min-w-0">
+                        <span className="block font-medium">{c.titulo}</span>
+                        <span className="block text-sm text-muted">{c.instituicao}</span>
+                      </span>
+                      <span className="shrink-0 text-sm tabular-nums text-leaf">{c.horas}h</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             </div>
           </div>
         </section>
