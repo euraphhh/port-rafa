@@ -1,0 +1,62 @@
+// Todo o texto do site fica aqui. Para atualizar o conteúdo, edite só este arquivo.
+
+export const perfil = {
+  nome: "Rafaela Santana",
+  frase: "Antes de qualquer técnica, existe uma pessoa. É com ela que eu quero estar.",
+  papel: "Estudante de Psicologia · Aplicadora Terapêutica",
+  local: "São José dos Campos, SP",
+  instagram: { handle: "@rafasantana.psicostudent", url: "https://instagram.com/rafasantana.psicostudent" },
+  linkedin: "https://www.linkedin.com/in/rafaela-santana-551888394/",
+  email: "rafa200605@yahoo.com",
+  curriculo: "/curriculo.pdf",
+};
+
+export const sobre = {
+  destaque: "Comecei acompanhando o desenvolvimento de crianças. Foi ali que entendi que o que mais transforma um atendimento é a qualidade do encontro.",
+  paragrafos: [
+    "Sou a Rafa, estudante de Psicologia na Anhanguera e aplicadora terapêutica na São Francisco Vida, em São José dos Campos.",
+    "Hoje caminho em direção à abordagem humanista-existencial: uma psicologia que olha para a pessoa inteira, para a história dela e para o sentido que ela dá à própria vida.",
+    "Acredito numa relação calorosa e verdadeira, sem distância entre quem cuida e quem é cuidado.",
+  ],
+};
+
+export const valores = [
+  { nome: "Escuta", texto: "Escutar sem pressa e sem julgamento. Cada pessoa é quem mais entende da própria história.", cor: "sage" },
+  { nome: "Presença", texto: "Estar inteira no encontro, com a minha personalidade e a minha verdade. Nada de barreira entre nós.", cor: "butter" },
+  { nome: "Sentido", texto: "Acompanhar quem busca entender o que faz a própria vida valer a pena.", cor: "rose" },
+] as const;
+
+export const trajetoria = [
+  {
+    periodo: "2024 – 2025",
+    cargo: "Auxiliar do Desenvolvimento Infantil",
+    lugar: "Núcleo Educacional Mariana Ribeiro · Jacareí",
+    texto: "Acompanhei crianças em atividades educativas e de apoio ao aprendizado. Foi onde descobri o quanto gosto de estar perto das pessoas.",
+  },
+  {
+    periodo: "2025",
+    cargo: "Estagiária",
+    lugar: "São Francisco Vida · São José dos Campos",
+    texto: "Entrei como estagiária e aprendi na prática a intervenção comportamental, com supervisão e muita troca com a equipe.",
+  },
+  {
+    periodo: "Desde 2025",
+    cargo: "Aplicadora Terapêutica",
+    lugar: "São Francisco Vida · São José dos Campos",
+    texto: "Fui efetivada na mesma clínica. Hoje conduzo atendimentos e sigo aprendendo todos os dias com cada pessoa que acompanho.",
+    atual: true,
+  },
+];
+
+export const formacao = {
+  graduacao: {
+    curso: "Psicologia",
+    instituicao: "Faculdade Anhanguera",
+    periodo: "2023 – 2027",
+    nota: "Formatura prevista para dezembro de 2027",
+  },
+  cursos: [
+    { titulo: "TEA e Terapia ABA", texto: "Cursos complementares em Transtorno do Espectro Autista e Análise do Comportamento Aplicada." },
+    { titulo: "Capacitação profissional", texto: "Workshops e treinamentos em desenvolvimento humano, intervenção comportamental e técnicas terapêuticas." },
+  ],
+};
