@@ -21,9 +21,9 @@ export const sobre = {
 };
 
 export const valores = [
-  { nome: "Escuta", texto: "Escutar sem pressa e sem julgamento. Cada pessoa é quem mais entende da própria história.", cor: "sage" },
-  { nome: "Presença", texto: "Estar inteira no encontro, com a minha personalidade e a minha verdade. Nada de barreira entre nós.", cor: "butter" },
-  { nome: "Sentido", texto: "Acompanhar quem busca entender o que faz a própria vida valer a pena.", cor: "rose" },
+  { nome: "Escuta", texto: "Escutar sem pressa e sem julgamento. Cada pessoa é quem mais entende da própria história.", cor: "sage", hex: "#B9CFAE" },
+  { nome: "Presença", texto: "Estar inteira no encontro, com a minha personalidade e a minha verdade. Nada de barreira entre nós.", cor: "butter", hex: "#F2DE9B" },
+  { nome: "Sentido", texto: "Acompanhar quem busca entender o que faz a própria vida valer a pena.", cor: "rose", hex: "#EDBFB7" },
 ] as const;
 
 export const trajetoria = [
@@ -64,4 +64,17 @@ export const formacao = {
     { titulo: "Introdução à Análise Funcional", instituicao: "JM Psicoterapias", horas: 4 },
     { titulo: "Introdução ao Manejo de Comportamento Disruptivo", instituicao: "JM Psicoterapias", horas: 4 },
   ],
+};
+
+export const virada = {
+  antes: "E agora, o caminho é outro.",
+  rotulo: "Psicologia",
+  palavra: "humanista",
+  texto:
+    "Uma abordagem que acolhe a pessoa inteira, com a sua história, e acompanha a busca pelo sentido da própria vida. É para lá que estou caminhando.",
+};
+
+export const convite = {
+  titulo: "Que bom que você chegou até aqui.",
+  texto: "Para conversar sobre oportunidades, trocar ideias ou só dizer oi, me chama por onde for mais confortável.",
 };

@@ -5,6 +5,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SplitText } from "gsap/SplitText";
 import { useGSAP } from "@gsap/react";
+import Lenis from "lenis";
 import { buildStory } from "./story";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger, SplitText);
@@ -14,7 +15,7 @@ export default function Motion({ children }: { children: React.ReactNode }) {
   const root = useRef<HTMLDivElement>(null);
 
   useGSAP(() => {
-    const mm = buildStory(gsap, ScrollTrigger, SplitText, root.current!);
+    const mm = buildStory(gsap, ScrollTrigger, SplitText, root.current!, Lenis);
     return () => mm.revert();
   }, { scope: root });
 

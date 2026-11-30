@@ -88,3 +88,67 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--color-leaf); ou
 .frame { overflow: hidden; border-radius: 48% 52% 2rem 2rem / 30% 30% 2rem 2rem; background: var(--color-surface); }
 .frame img { width: 100%; height: 100%; object-fit: cover; }
 .frame.soft { border-radius: 2rem 6rem 2rem 2rem; }
+
+/* ===================================================================
+   Cenas em tela cheia. Só valem com html.js-story, que o layout liga
+   quando o sistema não pede menos movimento. Sem ela, tudo é estático.
+   =================================================================== */
+.open-shade, .walk-shade, .invite-shade, .open-hint, .story-progress, .turn-leaf, .invite-flower { display: none; }
+
+.js-story [data-scene] { position: relative; height: 100svh; overflow: hidden; padding: 0; border: 0; }
+
+/* progresso */
+.js-story .story-progress { display: block; position: fixed; z-index: 40; right: max(10px, env(safe-area-inset-right, 0px)); top: 50%; translate: 0 -50%; width: 2px; height: 34vh; border-radius: 2px; background: color-mix(in srgb, var(--color-ink) 15%, transparent); overflow: hidden; }
+.js-story .story-progress span { position: absolute; inset: 0; background: var(--color-butter); transform-origin: top; transform: scaleY(0); }
+
+/* 1 · abertura */
+.js-story .scene-open > .wrap { position: static; display: block; height: 100%; }
+.js-story .open-media { position: absolute; inset: 0; width: 100%; height: 100%; aspect-ratio: auto; border-radius: 0; }
+.js-story .open-shade { display: block; position: absolute; inset: 0; background: linear-gradient(to top, rgb(20 28 21 / .75), rgb(20 28 21 / 0) 55%); opacity: 0; }
+.js-story .open-text { position: relative; z-index: 2; display: flex; flex-direction: column; justify-content: flex-start; height: 100%; padding-top: calc(env(safe-area-inset-top, 0px) + 92px); max-width: 100%; }
+.js-story .open-text .display { text-shadow: 0 1px 24px rgb(20 28 21 / .35); }
+.js-story .open-hint { display: block; position: absolute; z-index: 2; bottom: calc(env(safe-area-inset-bottom, 0px) + 18px); left: 50%; translate: -50% 0; font-size: .75rem; letter-spacing: .2em; text-transform: uppercase; color: var(--color-muted); }
+.js-story .scene-open .sprig { display: none; }
+@media (min-width: 768px) {
+  .js-story .open-text { justify-content: center; padding-top: 0; max-width: 52%; }
+}
+
+/* 2 · quem sou eu: continua como seção normal */
+.js-story [data-scene="about"] { height: auto; overflow: visible; padding-block: 8rem; border-top: 1px solid var(--color-line); }
+
+/* 3 · valores */
+.js-story .scene-values { background: var(--color-sage); color: var(--color-deep); }
+.js-story .values-label { position: absolute; z-index: 3; top: calc(env(safe-area-inset-top, 0px) + 88px); left: 0; right: 0; color: var(--color-deep); }
+.js-story .values-stage { display: grid; height: 100%; margin-block: 0; }
+.js-story .value { grid-area: 1 / 1; display: flex; flex-direction: column; justify-content: center; background: transparent !important; border-radius: 0; padding-inline: 0; }
+.js-story .value-name { font-size: clamp(4.2rem, 19vw, 13rem); line-height: .95; }
+
+/* 4 · caminhada */
+.js-story .walk-media { position: absolute; inset: 0; width: 100%; max-width: none; height: 100%; aspect-ratio: auto; margin: 0; border-radius: 0; }
+.js-story .walk-shade { display: block; position: absolute; inset: 0; background: linear-gradient(to bottom, rgb(20 28 21 / .7), rgb(20 28 21 / 0) 30%, rgb(20 28 21 / 0) 40%, rgb(20 28 21 / .88)); }
+.js-story .walk-head { position: absolute; z-index: 2; top: calc(env(safe-area-inset-top, 0px) + 84px); left: 0; right: 0; margin: 0; }
+.js-story .walk-body { position: absolute; z-index: 2; bottom: calc(env(safe-area-inset-bottom, 0px) + 40px); left: 0; right: 0; margin: 0; padding-left: max(44px, calc(env(safe-area-inset-left, 0px) + 44px)); }
+.js-story .walk-line { position: absolute; left: max(20px, env(safe-area-inset-left, 0px)); top: 4px; bottom: 4px; width: 2px; background: rgb(242 238 221 / .2); border-radius: 2px; overflow: hidden; }
+.js-story .walk-line span { position: absolute; inset: 0; background: var(--color-butter); transform-origin: top; transform: scaleY(0); }
+.js-story .walk-steps { display: grid; gap: 0; }
+.js-story .walk-step { grid-area: 1 / 1; }
+.js-story .walk-step p:last-child { color: rgb(242 238 221 / .82); }
+@media (min-width: 768px) { .js-story .walk-body { padding-left: max(64px, calc((100vw - 76rem) / 2 + 48px)); } .js-story .walk-line { left: max(28px, calc((100vw - 76rem) / 2 + 20px)); } }
+
+/* 5 · virada */
+.js-story .scene-turn { display: flex; align-items: center; }
+.js-story .turn-inner { display: grid; }
+.js-story .turn-inner > * { grid-area: 1 / 1; align-self: center; }
+.js-story .turn-leaf { display: block; position: absolute; z-index: 0; opacity: .9; }
+.js-story .turn-leaf-1 { width: clamp(90px, 16vw, 200px); right: 4%; bottom: -2%; }
+.js-story .turn-leaf-2 { width: clamp(70px, 11vw, 150px); left: -2%; top: 12%; rotate: 160deg; }
+.js-story .turn-leaf-3 { width: clamp(60px, 9vw, 120px); right: 22%; top: 8%; rotate: 200deg; }
+.js-story .turn-inner { position: relative; z-index: 1; }
+
+/* 7 · convite */
+.js-story .scene-invite > .wrap { position: static; display: block; height: 100%; }
+.js-story .invite-media { position: absolute; inset: 0; width: 100%; height: 100%; aspect-ratio: auto; border-radius: 0; }
+.js-story .invite-shade { display: block; position: absolute; inset: 0; background: linear-gradient(to top, rgb(20 28 21 / .92), rgb(20 28 21 / .55) 45%, rgb(20 28 21 / .05) 75%); }
+.js-story .invite-text { position: absolute; z-index: 2; left: 0; right: 0; bottom: calc(env(safe-area-inset-bottom, 0px) + 32px); padding-inline: max(20px, env(safe-area-inset-left, 0px)) max(20px, env(safe-area-inset-right, 0px)); max-width: 76rem; margin-inline: auto; }
+.js-story .invite-flower { display: block; position: absolute; z-index: 2; width: clamp(96px, 14vw, 170px); right: max(20px, 5vw); top: calc(env(safe-area-inset-top, 0px) + 88px); }
+@media (max-width: 767px) { .js-story .open-text .hero-cta { display: none; } }
